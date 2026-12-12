@@ -1,0 +1,279 @@
+\documentclass[12pt, a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{parskip}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{braids, decorations.pathreplacing, arrows.meta}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=3cm}
+\usepackage{float}
+\usepackage{graphicx}
+
+\pagestyle{fancy}
+\newcounter{mysection}
+\renewcommand{\themysection}{\arabic{mysection}}
+
+\fancyhead[C]{\small\scshape Matteo Reich, Leo Haubetz, Julius Donle}
+\fancyhead[R]{}
+\fancyhead[L]{}
+
+\newtheorem{theorem}{Satz}[mysection]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Beispiel}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\newtheorem{aufgabedef}{Aufgabe}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ggT}{\operatorname{ggT}}
+\newcommand{\kgV}{\operatorname{kgV}}
+
+\newenvironment{aufgabe}[1][]
+{%
+    \ifx&#1&%
+        \begin{aufgabedef}
+    \else
+        \renewcommand{\theaufgabedef}{#1}%
+        \begin{aufgabedef}
+    \fi
+}
+{\end{aufgabedef}}
+
+\renewcommand{\proofname}{Beweis}
+\setlength{\parindent}{0pt}
+\title{\large Bundeswettbewerb}
+\author{Matteo Reich, Leo Haubetz, Julius Donle}
+\date{}
+
+\begin{document}
+
+\maketitle
+\section*{\large Aufgabe 1}
+\stepcounter{mysection}
+
+\section*{\large Aufgabe 2}
+\stepcounter{mysection}
+
+\section*{\large Aufgabe 3}
+\stepcounter{mysection}
+
+\section*{\large Aufgabe 4}
+\stepcounter{mysection}
+\begin{aufgabe}[4]
+An der Tafel stehen $n$ nicht notwendig verschiedene positive ganze
+Zahlen mit $n \geq 2$. In einem Schritt wählt man zwei dieser Zahlen
+$a$ und $b$, wischt sie weg und ersetzt sie durch ihren größten
+gemeinsamen Teiler $\operatorname{ggT}(a,b)$ und ihr kleinstes
+gemeinsames Vielfaches $\operatorname{kgV}(a,b)$.
+
+Zeige, dass man erreichen kann, dass nach weniger als
+$\frac{3n^2}{8}$ Schritten jeder weitere mögliche Schritt die
+gewählten Zahlen unverändert lässt oder allenfalls noch vertauscht.
+\end{aufgabe}
+
+\begin{remark}
+Im Folgenden verwenden wir die Notation
+\[
+(a,b) := \ggT(a,b)
+\qquad \text{und} \qquad
+[a,b] := \kgV(a,b).
+\]
+Darüber hinaus bezeichnen wir mit $\leq$ und $\geq$ die Teilbarkeitsrelation auf $\N$. Dementsprechend werden sich auch $\inf$ und $\sup$ auf die Teilbarkeitsrelation beziehen.
+\end{remark}
+
+\begin{lemma}
+Die Bedingung, dass jeder weitere mögliche Schritt die gewählten
+Zahlen unverändert lässt oder allenfalls noch vertauscht, ist
+äquivalent dazu, dass für jedes Paar von Zahlen $a,b$ gilt:
+\[
+a \mid b \quad \text{oder} \quad b \mid a.
+\]
+\end{lemma}
+
+\begin{proof}
+Wir zeigen zunächst beide Implikationen getrennt voneinander:
+\begin{enumerate}
+    \item Es sei $A\subset\N$ gegeben. Es gelte $a\mid b$ oder $b\mid a$ für alle $a,b\in A$. Seien $a,b\in A$ gegeben.
+    \begin{enumerate}
+        \item Gilt $a\mid b$ so gilt auch $(a,b)=a$ und $[a,b]=b$.
+        \item Gilt $b\mid a$ so gilt auch $(a,b)=b$ und $[a,b]=a$. Hierbei werden $a$ und $b$ nur vertauscht.
+    \end{enumerate}
+    Somit bleibt die Menge bis auf Anordnung unverändert.
+    \item Es sei $A\subset\N$ gegeben. Kein weiterer möglicher Schritt verändere die Menge. Es gilt für alle $a,b\in A$ entweder $(a,b)=a$ oder $(a,b)=b$ und somit gilt entweder $a\mid b$ oder $b\mid a$. 
+\end{enumerate}
+\end{proof}
+
+Die Teilbarkeitsrelation auf den positiven ganzen Zahlen bildet eine
+partielle Ordnung. Nach Lemma 1 ist die erreichte Bedingung genau dann
+erfüllt, wenn sich die Zahlen total bezüglich der Teilbarkeit ordnen
+lassen. Es ist also äquivalent dazu, eine totale Ordnung herzustellen.
+
+Wir wollen somit zeigen:
+
+\begin{theorem}
+Seien $n$ positive ganze Zahlen mit $n \geq 2$ gegeben.
+Dann kann man in weniger als $\frac{3n^2}{8}$ Schritten die Zahlen
+durch die Paarabbildung $\vartheta$
+\[
+\vartheta : \{a,b\} \mapsto \{(a,b),[a,b]\}
+\]
+total bezüglich der Teilbarkeit ordnen.
+\end{theorem}
+
+Dafür zunächst einige Teilbarkeitslemmata:
+
+\begin{lemma}\label{lem:4}
+Für alle positiven ganzen Zahlen $a,b$ gilt:
+\[
+(a,b) \mid a \mid [a,b].
+\]
+\end{lemma}
+
+\begin{lemma}
+Seien $(a_n)$ und $(b_n)$ zwei bezüglich der Teilbarkeitsrelation
+geordnete Folgen. Dann sind auch die Folgen $(\bar a_n)$ und
+$(\bar b_n)$ bezüglich der Teilbarkeitsrelation geordnet, wobei
+\[
+\bar a_n := (a_n,b_n)
+\qquad \text{und} \qquad
+\bar b_n := [a_n,b_n].
+\]
+
+Des Weiteren gilt für jedes $n$:
+\[
+\bar a_n \mid a_n \mid \bar b_n.
+\]
+\end{lemma}
+
+\begin{proof}
+Die letzte Aussage folgt aus Lemma 4.4.
+Wir müssen zeigen, dass wenn $a_n \leq a_m$ und $b_n \leq b_m$,
+dann auch $\bar a_n \leq \bar a_m$ und $\bar b_n \leq \bar b_m$.
+
+Da $\bar a_n := (a_n,b_n)$ gilt
+\[
+\bar a_n \leq a_n \leq a_m
+\qquad \text{und} \qquad
+\bar a_n \leq b_n \leq b_m.
+\]
+$\bar a_m$ ist jedoch $(a_m,b_m)=\inf(\{a_m,b_m\})$ und somit gilt
+\[
+\bar a_n \leq \bar a_m.
+\]
+
+Da $\bar b_m := [a_m,b_m]$ gilt sowohl
+\[
+a_n \leq a_m \leq \bar b_m
+\qquad \text{als auch} \qquad
+b_n \leq b_m \leq \bar b_m.
+\]
+$\bar b_n$ ist jedoch $[a_n,b_n]=\sup(\{a_n,b_n\})$ und somit gilt
+\[
+\bar b_n \leq \bar b_m.
+\]
+\end{proof}
+
+\begin{lemma}
+Gilt
+\[
+a \mid b \qquad \text{und} \qquad a \mid c,
+\]
+so gilt auch
+\[
+a \mid (b,c)
+\qquad \text{und} \qquad
+a \mid [b,c].
+\]
+\end{lemma}
+Für den Beweis benötigen wir noch untere Schranken für $\frac{3n^2}{8}$
+\begin{lemma}
+    Für alle $n\geq 4$ gilt
+    \[
+    \frac{3}{4}\left(\frac{n}{2}\right)^2+\frac{n}{2}+\frac{n(n-2)}{8}\leq\frac{3n^2}{8}.
+    \]
+\end{lemma}
+\begin{proof}
+Wir zeigen, dass
+\[
+\frac{3n^2}{8}-\left(\frac{3}{4}\left(\frac{n}{2}\right)^2+\frac{n}{2}+\frac{n(n-2)}{8}\right)\geq 0
+\]
+für $n\geq 4$.
+\begin{align*}
+&\frac{3n^2}{8}-\left(\frac{3}{4}\left(\frac{n}{2}\right)^2+\frac{n}{2}+\frac{n(n-2)}{8}\right) \\
+&= \frac{3n^2}{8}-\left(\frac{3n^2}{16}+\frac{n}{2}+\frac{n(n-2)}{8}\right) \\
+&= \frac{3n^2}{8}-\left(\frac{3n^2}{16}+\frac{4n}{8}+\frac{n^2-2n}{8}\right) \\
+&= \frac{3n^2}{8}-\left(\frac{3n^2}{16}+\frac{n^2+2n}{8}\right) \\
+&= \frac{3n^2}{8}-\left(\frac{3n^2}{16}+\frac{2n^2+4n}{16}\right) \\
+&= \frac{3n^2}{8}-\left(\frac{5n^2+4n}{16}\right) \\
+&= \frac{n^2}{16}-\frac{4n}{16}
+\end{align*}
+Für $n\geq 4$ gilt $n^2-4n\geq 0$ und somit ist der Beweis abgeschlossen.
+\end{proof}
+\hfill
+\begin{proof}[Beweis Satz 4.3.] Wir betrachten zunächst die Fälle für eine gerade Anzahl an Elementen und ungerade Anzahl an Elementen getrennt voneinander. 
+
+\textbf{Fall 1 (gerade).}
+
+Wir argumentieren per Induktion über $n$.
+Der Fall $n=2$ ist trivial.
+
+Sei nun $n\geq 4$ gerade. Wir teilen die $n$ Zahlen zunächst in zwei Gruppen, die jeweils $n/2$ Zahlen enthalten. Nach Induktionshypothese können wir diese in weniger als 
+\[
+2\frac{3}{8}\left(\frac{n}{2}\right)^2=\frac{3}{4}\left(\frac{n}{2}\right)^2
+\]
+Schritten ordnen. Wir bezeichnen diese beiden Sortierten Gruppen mit $(a_n)$ und $(b_n)$. Auf jedes paar $\{a_n, b_n\}$ wenden wir nun $\vartheta$ an und ersetzen es damit durch
+\[
+\bar a_n:=(a_n,b_n)\quad\text{und}\quad \bar b_n:=[a_n,b_n].
+\]
+Dies benötigt $n/2$ Schritte. Nach Lemma 4.5 sind $\bar{(a_n)}$ und $\bar{(b_n)}$ in sich geordnet. Des weiteren gilt $\bar a_n\mid\bar b_n$. Daraus folgt, dass 
+\[
+\bar a_n\mid\bar a_m\mid\bar b_m\mid\bar b_k
+\]
+für $n\leq m\leq k$. Es bleiben nur noch die Paare $\{\bar a_n,\bar b_m\}$ zu ordnen mit $n>m$. Für jedes $a_n$ gibt es $n-1$ Fälle. Somit gibt es insgesamt genau
+\[
+\sum_{k=1}^{n/2}(k-1)=\frac{n/2(n/2-1)}{2}=\frac{n(n-2)}{8}
+\]
+Fälle. Somit haben wir die Menge in
+\[
+\frac{3}{4}\left(\frac{n}{2}\right)^2+\frac{n}{2}+\frac{n(n-2)}{8}
+\]
+Schritten geordnet. Nach Lemma 4.7 ist dies weniger als $\frac{3n^2}{8}$ und somit haben wir die Aussage für gerade $n$ bewiesen. 
+\end{proof}
+
+\begin{lemma}
+Für $n\geq 2$ gilt
+\[
+\frac{3}{8}\left\lfloor \frac{n}{2} \right\rfloor^2
++
+\frac{3}{8}\left\lceil \frac{n}{2} \right\rceil^2
++
+\left\lfloor \frac{n}{2} \right\rfloor
++
+\frac{
+\left\lfloor \frac{n}{2} \right\rfloor
+\left(\left\lfloor \frac{n}{2} \right\rfloor+1\right)
+}{2}
+\leq
+\frac{3n^2}{8}.
+\]
+\end{lemma}
+
+\begin{proof}
+
+\end{proof}
+
+\end{document}
